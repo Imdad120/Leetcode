@@ -14,30 +14,16 @@
  * }
  */
 class Solution {
+    int sum = 0;
     public TreeNode convertBST(TreeNode root) {
-        Stack<TreeNode> stack = new Stack<>();
-
-        TreeNode current = root;
-        int sum = 0;
-
-        while (current != null || !stack.isEmpty()) {
-
-            // Go to the rightmost node
-            while (current != null) {
-                stack.push(current);
-                current = current.right;
-            }
-
-            // Process node
-            current = stack.pop();
-
-            sum += current.val;
-            current.val = sum;
-
-            // Now process left subtree
-            current = current.left;
-        }
-
+        inorder(root);
         return root;
+    }
+    void inorder(TreeNode root ){
+        if(root == null )return ;
+        inorder(root.right);
+        sum += root.val;
+        root.val = sum;
+        inorder(root.left);
     }
 }
