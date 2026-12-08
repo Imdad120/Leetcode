@@ -4,18 +4,18 @@ class Solution {
     public TreeNode bstToGst(TreeNode root) {
         
 
-        inorder(root);
+        RevInorder(root);
         return root;
     }
-     void inorder(TreeNode root){
+     void RevInorder(TreeNode root){
        
         if(root == null) return;
 
-        inorder(root.right);
+        RevInorder(root.right);
         sum +=root.val;
         root.val = sum;
 
-        inorder(root.left);
+        RevInorder(root.left);
     }
 }
 
