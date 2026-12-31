@@ -2,7 +2,6 @@ class Solution {
     public int maxOperations(int[] nums, int k) {
         int i = 0;
         int j = nums.length-1;
-        int sum = 0;
         int count = 0;
         Arrays.sort(nums);
         while( i < j){
